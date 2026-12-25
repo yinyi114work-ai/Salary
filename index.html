@@ -1,49 +1,435 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8f5f0"><title>計薪小工具</title><style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;color:#3d332c;background:#f8f5f0}*{box-sizing:border-box}body{margin:0}.wrap{max-width:680px;margin:auto;padding:28px 18px 90px}.hero{display:flex;align-items:center;gap:14px;margin-bottom:12px}.brand-icon{display:grid;place-items:center;background:#e9ded0;color:#866d53;border-radius:19px;width:54px;height:54px;flex:none}.brand-icon svg{width:28px;height:28px}.eyebrow{font-size:10px;letter-spacing:.2em;color:#9c8063;font-weight:700}h1{font-size:27px;margin:5px 0 2px;letter-spacing:.02em}h2{font-size:19px;margin:0}.sub{color:#968579;font-size:13px;margin:10px 0 24px;line-height:1.6}.card{background:#fff;border:1px solid #e9e0d5;border-radius:23px;padding:20px;margin:15px 0;box-shadow:0 10px 28px #5641300a}.line{display:flex;justify-content:space-between;align-items:center;gap:12px}.line h2{margin:0}label{display:block;font-size:13px;color:#88796d;margin:0 0 8px;font-weight:550}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin:19px 0}input,select,textarea{font:inherit;border:1px solid #e4d9cc;border-radius:12px;background:#fcfaf7;color:#38312c;padding:12px;width:100%;min-width:0;font-size:16px}input:focus,select:focus,textarea:focus{outline:2px solid #a98b68;outline-offset:1px}button{font:inherit;cursor:pointer;border:0;border-radius:13px;padding:13px 14px;font-weight:650;transition:opacity .15s}button:active{opacity:.7}button.primary{background:#a88b69;color:white}button.secondary{background:#f0e8dc;color:#66523d}button.ghost{background:transparent;color:#a18870;padding:7px}button.danger{background:#fff0ec;color:#9c5347}.full{width:100%}.buttons{display:flex;gap:9px;flex-wrap:wrap}.buttons button{flex:1}.toggle{display:flex;align-items:center;gap:12px;background:#f8f5f0;border-radius:14px;padding:14px;margin:12px 0;font-size:14px}.toggle input{width:21px;height:21px;accent-color:#a98c69;flex:none}.small{font-size:12px;color:#93867c}.daypay{border-top:1px solid #eee5db;margin-top:17px;padding-top:17px}.daypay strong{font-size:21px}.daypay .small{font-size:12px}.summary{background:#423831;color:white;border-radius:22px;padding:23px;margin:24px 0 15px}.summary .small{color:#d5c9bc}.big{font-size:37px;font-weight:760;letter-spacing:-1px;margin:8px 0}.section-title{margin-top:23px}.feedback{margin-top:33px}.feedback p{font-size:13px;color:#88796d;line-height:1.6}.feedback textarea{min-height:100px;resize:vertical}.stack>*+*{margin-top:13px}dialog{border:0;border-radius:24px;padding:0;max-width:min(94vw,540px);width:100%;max-height:90dvh;overflow:auto;box-shadow:0 20px 70px #0004}dialog::backdrop{background:#29231fcc}.dialog-inner{padding:25px}.option{border:1px solid #e5d9ca;border-radius:15px;padding:15px;margin:12px 0}.option strong{font-size:21px}.hidden{display:none!important}.notice{font-size:12px;line-height:1.75;color:#847468}.success{color:#387451}.error{color:#a43f3f}.footer{margin-top:26px;color:#a08d7b;font-size:11px;text-align:center;line-height:1.6}.day-icon{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#f3e9db;color:#a48461;font-size:16px;margin-right:5px}.time-pick{display:flex;align-items:center;gap:3px;width:100%}.time-pick select{padding:12px 2px;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;font-size:14px;border-radius:9px}.time-pick select[data-part=period]{flex:1.25;min-width:0}.time-pick select[data-part=hour],.time-pick select[data-part=minute]{flex:1;min-width:0}.time-pick .colon{font-weight:700;color:#947d67}.setting-head{display:flex;align-items:center;gap:9px;margin-bottom:15px}.mini-icon{width:32px;height:32px;display:grid;place-items:center;background:#f2e9de;border-radius:10px;color:#987b5b}.mini-icon svg{width:18px;height:18px}.section-label{display:flex;align-items:center;gap:8px}.section-label svg{width:20px;height:20px;color:#a88b69}.info{background:#f8f5f0;border-radius:12px;padding:12px 14px;margin-top:15px}.info p{margin:0}.pill{font-size:11px;color:#8c7256;background:#f0e8dc;border-radius:30px;padding:7px 10px}.action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.action-row button{min-width:0}@media(max-width:390px){.wrap{padding:21px 13px 70px}.card{padding:15px}.big{font-size:32px}.buttons button{font-size:13px}.time-pick select{font-size:13px;padding:12px 1px}.fields{gap:15px 9px}}
-
-.compact-setting{margin-top:10px}.compact-setting .setting-head{margin-bottom:9px}.inline-pay{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f7f0e6;border-radius:14px;margin-top:14px;padding:15px;color:#65513c}.inline-pay span{font-size:13px}.inline-pay strong{font-size:22px;white-space:nowrap}.feedback-trigger{margin-top:24px;border:1px solid #e4d7c7}.feedback{margin:0;border:0;box-shadow:none}.feedback p{margin-top:4px}#feedbackDialog .card{padding:22px}#feedbackDialog{max-width:min(94vw,500px)}
-
-/* Compact mobile-first checkout */
-.hero{gap:12px}.hero>div:nth-child(2){flex:1;min-width:0}.feedback-icon{flex:none;width:44px;height:44px;display:grid;place-items:center;background:#efe7dc;color:#80674c;border:1px solid #e5d9cb;border-radius:15px;padding:10px}.feedback-icon svg{width:23px;height:23px}.sub{margin-bottom:14px}.section-title{margin-top:12px}.card{margin:12px 0;padding:18px}.fields{margin:15px 0}.rounding-inline{border-top:1px solid #efe8df;padding-top:16px;margin:16px 0 12px}.rounding-inline select{background:#f8f2e9}.pay-panel{background:#413831;color:white;border-radius:22px;padding:22px 20px;margin:17px 0 12px}.pay-panel-head{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;color:#e6dcd1}.pay-panel-head span:last-child{font-size:11px;text-align:right}.pay-panel-amount{font-size:clamp(29px,8vw,43px);font-weight:750;letter-spacing:-.04em;margin:10px 0 4px}.pay-panel-note{font-size:11px;color:#d5c6b6}.daypay{margin-top:14px}#roundingSettings{margin-top:18px}#roundingSettings .fields{margin-bottom:10px}#modalDays .option{margin:8px 0;padding:12px 14px}#modalDays .option strong{font-size:16px}#modalDays .small{margin-top:4px}.footer{padding-bottom:20px}@media(max-width:390px){.feedback-icon{width:40px;height:40px}.brand-icon{width:45px;height:45px}.hero h1{font-size:23px}.pay-panel{padding:18px}}
-.day-fields .time-row{grid-column:1/-1;display:grid;grid-template-columns:85px 1fr;align-items:center;gap:8px}.time-row label{margin:0}.time-pick select{appearance:auto;-webkit-appearance:auto;padding:10px;font-size:16px}.toggle{text-decoration:none}.timeline{border-top:1px solid #eee5db;padding-top:14px;margin-top:14px}.track{display:flex;height:25px;border-radius:7px;overflow:hidden;background:#eee9e1;margin:8px 0}.track div{display:grid;place-items:center;font-size:11px;white-space:nowrap;overflow:hidden}.segment{margin:10px 0;font-size:13px}.segment i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}.segment small{display:block;color:#93867c;margin:3px 0 0 16px}.overnight{font-size:12px;color:#947a59}.pay-panel{text-align:left;display:block}.pay-panel-note{text-align:center;border-top:1px solid #66594d;padding-top:12px;margin-top:12px}.daypay strong.small{font-size:12px}.daypay{background:#f7f0e6;padding:14px;border-radius:12px}.time-pick select{flex:1}.toggle input:checked+span{text-decoration:none}</style></head><body><main class="wrap"><header><div class="hero"><div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M7 3v4M17 3v4M8 14h3m-3 3h7"/></svg></div><div><div class="eyebrow">PAY CALCULATOR</div><h1>計薪小工具</h1></div><button type="button" class="feedback-icon" id="openFeedback" aria-label="提供意見與建議" title="提供意見與建議"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-7.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></button></div><p class="sub">採 24 小時制，自動判斷跨日班次。</p></header><div class="line section-title"><div class="section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><h2>工作紀錄</h2></div><button class="secondary" id="add">＋ 新增一天</button></div><div id="days"></div><button class="secondary full" id="addBottom">＋ 新增一天</button><section class="card" id="roundingSettings"><div class="setting-head"><div class="mini-icon">✦</div><h2>薪資進位設定</h2></div><div class="fields"><div><label for="roundScope">進位範圍</label><select id="roundScope"><option value="total">總額進位</option><option value="daily">單日進位</option></select></div><div><label for="rounding">進位方式</label><select id="rounding"><option value="none">無進位</option><option value="nearest">個位數四捨五入</option><option value="5">進位5</option><option value="10">進位10</option><option value="50">進位50</option><option value="100">進位100</option></select></div></div><p class="notice">平日正常工時 8 小時，第 9–10 小時以 1.34 倍、第 11 小時起以 1.67 倍試算。國定假日雙倍薪：前 8 小時以原時薪 2 倍計算，超過 8 小時仍以原時薪的 1.34 倍及 1.67 倍試算。單日進位會先處理每天薪資再加總；總額進位則只處理加總後的薪資。</p></section><button type="button" class="pay-panel full" id="showSummary" aria-label="查看每日薪資明細及領薪建議"><div class="pay-panel-head"><span>本次預估應領薪資</span><span id="totalsub">0 個工作日・0 小時</span></div><div class="pay-panel-amount" id="total">NT$ 0.00</div><div class="pay-panel-note">查看每日明細與領薪建議　›</div></button><div style="height:12px"></div><button class="danger full" id="reset">↻ 重置全部資料</button><dialog id="feedbackDialog" aria-label="意見回饋"><section class="card feedback" id="feedback"><div class="setting-head"><div class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-7.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></div><h2>意見回饋</h2></div><p>有功能建議或發現計算問題嗎？歡迎直接告訴我。免登入，電子郵件選填。</p><form id="feedbackForm" class="stack"><div><label for="feedbackType">回饋類型</label><select id="feedbackType" name="type"><option>功能建議</option><option>問題回報</option><option>使用心得</option></select></div><div><label for="feedbackText">回饋內容</label><textarea id="feedbackText" name="message" required maxlength="3000" placeholder="請告訴我你的想法…"></textarea></div><div><label for="feedbackEmail">電子郵件（選填）</label><input id="feedbackEmail" type="email" name="email" autocomplete="email" placeholder="希望收到回覆時再填寫"></div><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="primary full" type="submit" id="feedbackSend">送出意見回饋</button><div id="feedbackStatus" role="status" class="notice"></div></form><button class="ghost full" type="button" id="closeFeedback">關閉</button></section></dialog><div class="footer">資料僅儲存在目前瀏覽器；清除網站資料可能導致紀錄遺失。</div></main><dialog id="resultDialog"><div class="dialog-inner"><div class="eyebrow">PAYDAY SUMMARY</div><h2 style="margin:10px 0">辛苦了，準備領薪水 ✦</h2><div class="small">本次預估應領薪資</div><div class="big" id="modalTotal"></div><p id="modalHours"></p><h2 style="margin-top:20px">每日薪資明細</h2><div id="modalDays"></div><h2 style="margin-top:20px">領薪湊整建議</h2><div id="changeOptions"></div><p class="notice">以下以整數元現金交換試算。請先與發薪者確認，並依實際應領金額結算。</p><button class="primary full" id="closeDialog">完成，返回紀錄</button></div></dialog><script>
-
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f3ee">
+<title>計薪小工具</title>
+<style>
+:root{color-scheme:light;--bg:#f6f3ee;--paper:#fffefa;--ink:#39332e;--muted:#81776c;--line:#e8e1d8;--accent:#725647;--accent-light:#eee3d7;--green:#71836d;--danger:#a45e54;--shadow:0 5px 25px rgba(84,66,44,.055);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;line-height:1.35}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c6a689;outline-offset:2px}button{border:1px solid transparent;border-radius:12px;padding:10px 14px;background:none;font-weight:650}button .icon{vertical-align:-3px}a{color:var(--accent)}.icon{width:19px;height:19px;flex:none;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:.02em;line-height:1.25}h2{font-size:17px;letter-spacing:.015em}h3{font-size:14px}small,.small{font-size:12px;color:var(--muted)}.muted{color:var(--muted)}.notice{font-size:12px;color:var(--muted);line-height:1.7}.error{color:var(--danger)}.success{color:#536c4e}.hidden,[hidden]{display:none!important}.app{max-width:680px;margin:auto;padding:24px 16px calc(30px + env(safe-area-inset-bottom))}.row{display:flex;align-items:center;gap:9px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.stack{display:grid;gap:12px}.header{display:flex;gap:12px;align-items:center;margin:0 0 18px}.brand{width:48px;height:48px;background:var(--accent);color:#fff;border-radius:16px;display:grid;place-items:center}.brand .icon{width:25px;height:25px}.header-title{flex:1;min-width:0}.subtitle{font-size:12px;color:var(--muted);margin-top:4px}.icon-btn{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:8px;background:var(--paper);border-color:var(--line);color:var(--accent)}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;border:1px solid var(--line);background:#ebe6df;border-radius:15px;padding:4px;margin-bottom:20px}.tab{padding:11px 8px;display:flex;justify-content:center;align-items:center;gap:7px;color:var(--muted)}.tab.active{background:var(--paper);color:var(--accent);box-shadow:0 2px 6px #5644310a}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.secondary{background:#f9f6f1;color:var(--accent);border-color:var(--line)}.soft{background:var(--accent-light);color:var(--accent)}.ghost{color:var(--muted);padding:8px 6px}.danger{color:var(--danger)}.full{width:100%}.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:var(--shadow);min-width:0}.card+.card{margin-top:12px}.section-head{margin-bottom:10px}.section-head h2{display:flex;align-items:center;gap:8px}.day{margin-bottom:12px}.day-top{margin-bottom:15px}.day-label{display:flex;align-items:center;gap:9px}.day-circle{display:grid;place-items:center;border-radius:10px;width:35px;height:35px;background:#eee6db;color:var(--accent);font-weight:700}.day-circle .icon{width:18px;height:18px}.day-tools{display:flex;gap:3px}.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px 12px}.field{min-width:0}.wide{grid-column:1/-1}label.field-label{font-size:12px;font-weight:660;color:#716457;display:block;margin:0 0 5px}.input,select,textarea{width:100%;min-width:0;border:1px solid #e3dbd0;border-radius:10px;padding:11px 10px;background:#fcfaf6;font-size:16px;min-height:44px;line-height:1.35}input[type=date]{min-width:0;max-width:100%;display:block;-webkit-appearance:none;appearance:none}textarea{resize:vertical}input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:none;margin:0}.check{display:flex;align-items:center;gap:9px;font-size:13px;cursor:pointer;min-height:31px}.time-row{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:8px}.time-row .field-label{margin:0}.time-pick{display:grid;grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr);gap:5px;align-items:center}.time-col{display:flex;min-width:0;height:45px;border:1px solid #e3dbd0;border-radius:10px;background:#fcfaf6;overflow:hidden;position:relative}.time-col:focus-within{outline:2px solid #c6a689;outline-offset:1px}.time-col input{min-width:0;width:100%;border:0;background:transparent;text-align:center;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;padding:7px 24px 7px 7px;outline:none}.time-col input:focus-visible{outline:none}.time-col .picker-icon{position:absolute;right:7px;top:13px;width:15px;height:15px;pointer-events:none;color:#998b7d}.time-col select{position:absolute;top:0;right:0;width:30px;height:100%;min-height:0;opacity:0;cursor:pointer;padding:0;border:0}.time-col input.invalid{background:#fff1eb;color:var(--danger)}.colon{text-align:center;font-weight:650;color:#968778}.time-help{font-size:11px;color:var(--muted);text-align:right;margin-top:-8px}.summary-link{display:block;text-align:left;width:100%;border:0;border-radius:18px;padding:20px;background:#57473e;color:#fff;margin-top:14px}.summary-link .subtle{color:#e3d9cf;font-size:12px;font-weight:400}.total{font-size:36px;letter-spacing:-.035em;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.35;margin:6px 0 9px;overflow-wrap:anywhere}.summary-link .bottom{border-top:1px solid #ffffff29;padding-top:10px;font-size:13px;display:flex;justify-content:space-between;align-items:center}.salary-current{font-weight:750;font-size:22px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.daypay{padding:12px;border-radius:12px;background:#f3ede3;margin-top:12px}.timeline{border-top:1px solid var(--line);margin-top:15px;padding-top:13px}.track{display:flex;height:13px;border-radius:7px;overflow:hidden;background:#eee9e1;margin:10px 0 6px}.track div{min-width:0}.segment{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px}.segment strong{font-variant-numeric:tabular-nums;white-space:nowrap}.swatch{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none}.segment .detail{padding-left:16px;color:var(--muted);font-size:11px}.ot-note{font-size:11px;margin-top:10px;color:var(--muted)}.rounding{margin-top:16px}.rounding h2{margin-bottom:12px}.footer{font-size:11px;line-height:1.7;color:var(--muted);text-align:center;margin-top:18px}.footer .icon{width:14px;height:14px;vertical-align:-3px}.data-panel{margin-top:20px;border-top:1px solid var(--line);padding-top:15px}.data-panel summary{list-style:none;cursor:pointer;font-size:13px;color:var(--accent);font-weight:650;display:flex;align-items:center;gap:7px}.data-panel summary::-webkit-details-marker{display:none}.data-panel[open] summary .chevron{transform:rotate(180deg)}.data-panel .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.privacy-notice{text-align:center;padding:6px 0}.calendar-card{padding:14px 10px}.calendar-head{padding:1px 1px 13px;gap:7px}.calendar-head h2{font-size:20px;letter-spacing:-.03em;white-space:nowrap}.calendar-head button{min-width:34px;padding:7px;height:35px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.weekday{font-size:11px;color:var(--muted);text-align:center;padding:4px 0}.weekday.weekend{color:#ae7d70}.date-cell{display:flex;flex-direction:column;align-items:stretch;text-align:left;min-width:0;min-height:75px;padding:4px 3px;border:1px solid transparent;border-radius:9px;background:#f9f7f2;position:relative;font-weight:500}.date-cell.off{opacity:.45;background:none}.date-cell.selected{border-color:#9a7a60;background:#f0e5d8;opacity:1}.date-cell.today .date-num{background:var(--accent);color:#fff}.date-num{font-size:12px;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;margin:0 auto 3px;line-height:1}.event-tag{font-size:10px;text-align:center;border-radius:4px;padding:2px 1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-bottom:2px;font-weight:650;line-height:1.1;color:#423d35}.event-more{font-size:9px;color:var(--muted);text-align:center}.selected-head{margin:17px 0 9px}.event-card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;gap:11px;align-items:stretch;margin:9px 0;min-width:0}.event-bar{width:4px;border-radius:4px;flex:none}.event-main{flex:1;min-width:0}.event-main h3{font-size:16px;overflow-wrap:anywhere}.event-main p{overflow-wrap:anywhere}.event-time{font-size:13px;font-weight:650;color:var(--accent);margin:3px 0}.event-actions{display:flex;gap:4px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end}.event-actions button{font-size:12px;padding:7px 8px}.event-select{align-self:center}.empty{color:var(--muted);font-size:13px;text-align:center;padding:22px 8px;border:1px dashed var(--line);border-radius:12px}.month-income{margin-top:17px}.income-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.income-totals{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:14px}.metric{padding:12px 10px;background:#f4eee5;border-radius:11px;min-width:0}.metric strong{font-size:22px;font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere}.metric .small{font-size:11px}.pending-pill{background:#f2e5d1;color:#84603c;border-radius:9px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;font-size:11px}.choose-colors{display:flex;flex-wrap:wrap;gap:9px}.color-button{border:2px solid transparent;width:33px;height:33px;border-radius:50%;padding:4px;display:grid;place-items:center;position:relative}.color-button[aria-pressed=true]{border-color:var(--accent)}.color-button[aria-pressed=true]::after{content:'✓';font-weight:bold;color:#453c33}.estimate-box{background:#f7f3ec;border-radius:13px;padding:12px;display:grid;gap:10px}.tag{font-size:11px;border-radius:7px;background:#eaece3;color:#596b53;padding:3px 6px;display:inline-block}.pickbar{position:sticky;bottom:10px;display:flex;gap:8px;align-items:center;justify-content:space-between;background:#57473e;color:white;border-radius:13px;padding:10px;z-index:3;box-shadow:0 4px 15px #30231522;margin-top:10px}.pickbar button{background:#fff9f0;color:var(--accent);padding:9px;font-size:12px}.modal{padding:0;border:1px solid var(--line);color:var(--ink);background:var(--paper);border-radius:22px;width:min(94vw,560px);max-height:92vh;max-height:calc(92dvh - env(safe-area-inset-bottom));margin:auto;overflow:auto;box-shadow:0 16px 80px #32251f40}.modal::backdrop{background:#31291f70;backdrop-filter:blur(2px)}.modal-body{padding:20px}.modal-head{margin-bottom:16px}.modal-head h2{font-size:19px}.modal-head .icon-btn{border:0;background:#f4eee6}.modal-actions{display:flex;gap:8px;margin-top:16px}.modal-actions>button{flex:1}.big-amount{font-size:34px;font-weight:750;letter-spacing:-.035em;line-height:1.3;margin:4px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.detail-row{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between}.detail-row:last-child{border-bottom:0}.cash-option{background:#f4eee5;border-radius:12px;padding:12px;margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}.cash-option strong{font-size:18px}.dialog-section{margin-top:18px}.record{border:1px solid var(--line);border-radius:13px;padding:12px;margin:10px 0}.record .line-item{font-size:12px;display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #f1ece5}.record .line-item:last-child{border-bottom:0}.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:100;max-width:min(90vw,550px);background:#51463c;color:white;padding:11px 18px;border-radius:12px;font-size:13px;box-shadow:0 4px 15px #31241b22;text-align:center}.storage-alert{border:1px solid #d4a28f;background:#fff0e6;color:#904c40;padding:10px;border-radius:10px;font-size:12px;margin-bottom:12px}.mononum{font-variant-numeric:tabular-nums}.small-btn{font-size:12px;padding:7px 9px}.nowrap{white-space:nowrap}.linked{padding:9px 10px;border-radius:9px;background:#edf0e8;color:#64735b;font-size:12px;overflow-wrap:anywhere}.modal .summary-top{background:#f3eee5;border-radius:14px;padding:15px}.modal .summary-top h3{color:var(--muted)}@media(min-width:600px){.app{padding:32px 24px}.calendar-card{padding:17px}.date-cell{min-height:87px}.date-num{font-size:13px}.event-tag{font-size:11px}.card{padding:20px}}@media(max-width:365px){.app{padding:18px 10px}.card{padding:12px}.calendar-card{padding:10px 7px}.calendar-head h2{font-size:17px}.date-cell{min-height:66px}.time-row{grid-template-columns:68px minmax(0,1fr)}.time-col input{font-size:18px}.total{font-size:31px}.event-actions{flex-direction:column}.modal-body{padding:15px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="header"><div class="brand" id="brandIcon"></div><div class="header-title"><h1>計薪小工具</h1><p class="subtitle">採 24 小時制，自動判斷跨日班次</p></div><button type="button" class="icon-btn" data-action="feedback" aria-label="意見回饋" title="意見回饋" id="feedbackIcon"></button></header>
+<nav class="tabs" aria-label="工具切換"><button id="tabCalc" class="tab active" data-action="tab" data-tab="calc"></button><button id="tabCalendar" class="tab" data-action="tab" data-tab="calendar"></button></nav>
+<div id="storageAlert" class="storage-alert" hidden>目前瀏覽器無法儲存資料。請先匯出備份，避免關閉頁面後遺失。</div>
+<section id="calcView">
+ <div class="row spread section-head"><h2 id="workHead"></h2><button id="addTop" class="secondary small-btn" data-action="add"></button></div>
+ <div id="days"></div>
+ <button class="secondary full" id="addBottom" data-action="add"></button>
+ <section class="card rounding"><h2>進位方式</h2><div class="fields">
+  <div><label for="rounding" class="field-label">進位方式</label><select id="rounding"><option value="none">無進位</option><option value="5">進位5</option><option value="10">進位10</option><option value="50">進位50</option><option value="100">進位100</option></select></div>
+  <div><label for="roundScope" class="field-label">進位範圍</label><select id="roundScope"><option value="total">總額進位</option><option value="daily">單日進位</option></select></div>
+ </div><p class="notice" style="margin-top:11px">平日：前 8 小時依原時薪，第 9–10 小時 × 1.34，第 11 小時起 × 1.67。雙倍薪：前 8 小時 × 2，超過 8 小時仍以原時薪計算加班費。此為薪資試算，休息日等特殊出勤情況不適用本試算。</p></section>
+ <button type="button" class="summary-link" data-action="summary" aria-label="查看每日薪資明細與領薪建議"><div class="row spread"><span>本次預估應領薪資</span><span class="subtle" id="totalDays">0 天</span></div><div class="total" id="totalPay">NT$ 0.00</div><div class="bottom"><span id="totalHours">總工時 0 小時</span><span id="summaryLink"></span></div></button>
+ <div class="stack" style="margin-top:11px"><button class="primary full" data-action="save" id="saveIncome"></button><button class="ghost full danger" data-action="reset" id="resetCalc"></button></div>
+</section>
+<section id="calendarView" hidden>
+ <section class="card calendar-card"><div class="row spread calendar-head"><button class="icon-btn" data-action="month" data-step="-1" aria-label="上個月" id="prevMonth"></button><h2 id="monthTitle"></h2><div class="row"><button class="secondary small-btn" data-action="today">今天</button><button class="icon-btn" data-action="month" data-step="1" aria-label="下個月" id="nextMonth"></button></div></div><div id="calendarGrid" class="calendar-grid" role="group" aria-label="月行事曆"></div></section>
+ <div class="row spread selected-head"><div><h2 id="selectedDateTitle"></h2><div class="small" id="eventCount"></div></div><button class="primary small-btn" data-action="new-event" id="newEvent"></button></div>
+ <div class="row spread" style="margin-bottom:7px"><span class="small">活動安排</span><button class="ghost small-btn" data-action="multi" id="multiMode">選取多筆計薪</button></div>
+ <div id="eventList"></div>
+ <div class="pickbar" id="pickbar" hidden><span id="pickCount">已選 0 筆</span><button data-action="calc-picked" id="calcPicked">帶入計薪工具</button></div>
+ <section class="card month-income"><div class="income-top"><h2 id="incomeHead"></h2><button class="icon-btn" data-action="privacy" id="privacyToggle" aria-label="顯示薪資" title="顯示薪資"></button></div><div id="incomeContent"></div></section>
+</section>
+<details class="data-panel"><summary id="dataSummary"></summary><p class="notice" style="margin-top:9px">可將計薪草稿、活動與收入紀錄下載為 JSON 備份。備份包含私人資料，請妥善保管。還原會覆蓋目前紀錄。</p><div class="actions"><button class="secondary" data-action="export" id="exportBtn"></button><button class="secondary" data-action="import" id="importBtn"></button></div><input id="importFile" type="file" accept=".json,application/json" hidden></details>
+<footer class="footer" id="privacyFooter"></footer>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog class="modal" id="summaryDialog" aria-labelledby="summaryTitle"><div class="modal-body"><div class="row spread modal-head"><h2 id="summaryTitle">辛苦了，準備領薪水！</h2><button class="icon-btn" data-action="close" data-dialog="summaryDialog" aria-label="關閉"></button></div><div class="summary-top"><h3>應領薪資</h3><div class="big-amount" id="summaryAmount"></div><p class="small" id="summaryHours"></p></div><div id="summaryDetails"></div><div class="dialog-section"><h2>領薪湊整建議</h2><div id="cashOptions"></div><p class="notice" style="margin-top:10px">現金領薪時，由你先準備差額，請對方給付較好找的整數金額。請先與發薪者確認。</p></div><div class="modal-actions"><button class="secondary" data-action="close" data-dialog="summaryDialog">返回</button><button class="primary" data-action="save-from-summary" id="summarySave">記錄收入</button></div></div></dialog>
+<dialog class="modal" id="eventDialog" aria-labelledby="eventTitle"><div class="modal-body"><div class="row spread modal-head"><h2 id="eventTitle">新增活動</h2><button class="icon-btn" data-action="close" data-dialog="eventDialog" aria-label="關閉"></button></div><div id="eventForm"></div></div></dialog>
+<dialog class="modal" id="bringDialog" aria-labelledby="bringTitle"><div class="modal-body"><div class="row spread modal-head"><h2 id="bringTitle">帶入活動班次</h2><button class="icon-btn" data-action="close" data-dialog="bringDialog" aria-label="關閉"></button></div><p class="notice">計薪工具內還有未清除的班次。你可以取代草稿，或把新活動加入原本的班次。</p><div class="stack" style="margin-top:15px"><button class="primary full" data-action="bring-replace">取代目前草稿</button><button class="secondary full" data-action="bring-append">追加至目前草稿</button><button class="ghost full" data-action="close" data-dialog="bringDialog">取消</button></div></div></dialog>
+<dialog class="modal" id="saveDialog" aria-labelledby="saveTitle"><div class="modal-body"><div class="row spread modal-head"><h2 id="saveTitle">記錄收入</h2><button class="icon-btn" data-action="close" data-dialog="saveDialog" aria-label="關閉"></button></div><p class="notice">確認工作日期與活動連結。多日薪資可合併為同一筆紀錄，不需另填統一領薪日。</p><div id="saveRows"></div><label class="check" style="margin:13px 0"><input id="saveTransfer" type="checkbox">本筆費用採匯款</label><div class="small" id="saveTotal"></div><p class="error small" id="saveError" role="alert"></p><div class="modal-actions"><button class="secondary" data-action="close" data-dialog="saveDialog">取消</button><button class="primary" data-action="confirm-save">確認記錄</button></div></div></dialog>
+<dialog class="modal" id="incomeDialog" aria-labelledby="incomeTitle"><div class="modal-body"><div class="row spread modal-head"><h2 id="incomeTitle">收入明細</h2><button class="icon-btn" data-action="close" data-dialog="incomeDialog" aria-label="關閉"></button></div><div id="incomeRecords"></div><button class="secondary full" data-action="close" data-dialog="incomeDialog" style="margin-top:12px">完成</button></div></dialog>
+<dialog class="modal" id="feedbackDialog" aria-labelledby="feedbackTitle"><div class="modal-body"><div class="row spread modal-head"><h2 id="feedbackTitle">意見回饋</h2><button class="icon-btn" data-action="close" data-dialog="feedbackDialog" aria-label="關閉"></button></div><p class="notice" style="margin-bottom:12px">有想法、建議或發現計算問題嗎？歡迎留下回饋，不需註冊。</p><form id="feedbackForm" class="stack"><div><label class="field-label" for="feedbackType">回饋類型</label><select id="feedbackType" name="type"><option>功能建議</option><option>問題回報</option><option>使用心得</option></select></div><div><label class="field-label" for="feedbackMessage">回饋內容</label><textarea id="feedbackMessage" name="message" rows="5" required maxlength="3000" placeholder="請告訴我你的想法…"></textarea></div><div><label class="field-label" for="feedbackEmail">電子郵件（選填）</label><input class="input" type="email" name="email" id="feedbackEmail" autocomplete="email" placeholder="希望收到回覆時再填寫"></div><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-10000px;width:1px" aria-hidden="true"><p class="notice">只有你主動填寫的回饋會送至表單服務，不會附帶活動或薪資紀錄。</p><button class="primary full" type="submit" id="feedbackSend">送出意見回饋</button><p id="feedbackStatus" class="notice" role="status"></p></form></div></dialog>
+<script>
 'use strict';
-const KEY='salary_journal_v8';
-const FEEDBACK_ENDPOINT='https://formspree.io/f/xkjrqgdd'; // 填入你的 Formspree 網址，例如 https://formspree.io/f/xxxxxxxx
+const KEY='salary_journal_v9', OLD_KEY='salary_journal_v8', FEEDBACK_ENDPOINT='https://formspree.io/f/xkjrqgdd';
 const $=id=>document.getElementById(id);
-const blank=()=>({start:'',end:'',wage:'196',break:'0.5',customBreak:'',double:false});
-let state={days:[blank()],normal:'8',rate1:'1.34',rate2:'1.67',rounding:'none',roundScope:'total'};
-try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.days))state={...state,...saved,days:saved.days.length?saved.days:[blank()]};}catch(e){}
-if(!['daily','total'].includes(state.roundScope))state.roundScope='total';
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function minutes(t){if(!/^\d\d:\d\d$/.test(t||''))return null;const [h,m]=t.split(':').map(Number);return h*60+m}
-function calcDay(d){const a=minutes(d.start),b=minutes(d.end);if(a===null||b===null)return {hours:0,pay:0,valid:false};let span=b-a;if(span<0)span+=1440;if(span===0)return {hours:0,pay:0,valid:false};const rest=Math.max(0,Number(d.break==='other'?d.customBreak:d.break)||0);const h=Math.max(0,span/60-rest),w=Math.max(0,Number(d.wage)||0),n=8,r1=1.34,r2=1.67;const pay=w*((d.double?2:1)*Math.min(n,h)+Math.min(2,Math.max(0,h-n))*r1+Math.max(0,h-n-2)*r2);return {hours:h,pay,valid:true,span,rest:Math.min(span/60,rest),overnight:b<a,segments:[Math.min(8,h),Math.min(2,Math.max(0,h-8)),Math.max(0,h-10)],base:w}}
-function roundPay(v){if(state.rounding==='none')return Math.round((v+Number.EPSILON)*100)/100;if(state.rounding==='nearest')return Math.round(v);const unit=Number(state.rounding);return Math.ceil((v-1e-9)/unit)*unit}
-const money=(v,dec=2)=>'NT$ '+v.toLocaleString('zh-TW',{minimumFractionDigits:dec,maximumFractionDigits:dec});
-function totals(){let hours=0,pay=0,days=0;for(const d of state.days){const r=calcDay(d);if(r.valid){hours+=r.hours;pay+=state.roundScope==='daily'?roundPay(r.pay):r.pay;days+=1}}return {hours,pay:state.roundScope==='daily'?Math.round((pay+Number.EPSILON)*100)/100:roundPay(pay),days}}
-function timePicker(value,field,i){
- const match=/^(\d\d):(\d\d)$/.exec(value||'');
- const opts=(n,selected,placeholder)=>`<option value="">${placeholder}</option>`+Array.from({length:n},(_,k)=>String(k).padStart(2,'0')).map(x=>`<option value="${x}" ${x===selected?'selected':''}>${x}</option>`).join('');
- return `<div class="time-pick" data-time="${field}" data-i="${i}"><select aria-label="${field==='start'?'上班':'下班'}小時" data-part="hour">${opts(24,match?.[1],'時')}</select><span class="colon">:</span><select aria-label="${field==='start'?'上班':'下班'}分鐘" data-part="minute">${opts(60,match?.[2],'分')}</select></div>`;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons={
+ calculator:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M7 8h10M8 13h1m6 0h1m-8 4h1m6 0h1"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M7 15h3m4 0h3"/>',
+ message:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-4 2v-8.5a8.5 8.5 0 1 1 18-2Z"/><path d="M8 10h8m-8 4h5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>', copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+ trash:'<path d="M4 7h16m-14 0 1 14h10l1-14M9 7V4h6v3m-5 4v6m4-6v6"/>',
+ chevron:'<path d="m9 18 6-6-6-6"/>', down:'<path d="m6 9 6 6 6-6"/>', left:'<path d="m15 18-6-6 6-6"/>',
+ x:'<path d="m6 6 12 12M18 6 6 18"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ wallet:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M21 10h-5a2 2 0 0 0 0 4h5m-5-2h.1"/>',
+ reset:'<path d="M4 12a8 8 0 1 0 3-6L4 9m0-5v5h5"/>', eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>', eyeoff:'<path d="m3 3 18 18M10.5 10.5a2.1 2.1 0 0 0 3 3M9 5.5a10.1 10.1 0 0 1 3-.5c6.5 0 10 7 10 7a14 14 0 0 1-3 3.8M6 6.8C3.5 9 2 12 2 12s3.5 7 10 7a10 10 0 0 0 4.2-.9"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>', upload:'<path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/>', database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+ edit:'<path d="m4 16 12-12 4 4L8 20H4v-4zm10-10 4 4"/>', pin:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+ check:'<path d="m5 12 4 4L19 6"/>'
+};
+const ic=n=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+(icons[n]||'')+'</svg>';
+const initIcon=(id,n,txt='')=>$(id).innerHTML=ic(n)+(txt?' '+txt:'');
+const COLORS=[['奶茶棕','#d9c2a6'],['鼠尾草綠','#b5c5af'],['霧霾藍','#b4c8d7'],['乾燥玫瑰','#ddb2b2'],['淡芋紫','#c9b9d8'],['杏桃橘','#edc3a2'],['奶油黃','#e9dba6'],['霧灰','#c9c7c3']];
+const ROUND=['none','5','10','50','100'];
+const SEGMENTS=['正常工時','第 9–10 小時','第 11 小時起'];
+const SEG_COLORS=['#aebfa6','#d9b477','#c38f81'];
+const pad=x=>String(x).padStart(2,'0');
+const uid=()=>{try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2)}};
+const today=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());let x=Object.fromEntries(p.map(y=>[y.type,y.value]));return x.year+'-'+x.month+'-'+x.day};
+function dateParts(d){return d.split('-').map(Number)}
+function dateKey(y,m,d){const t=new Date(Date.UTC(y,m-1,d));return t.getUTCFullYear()+'-'+pad(t.getUTCMonth()+1)+'-'+pad(t.getUTCDate())}
+function validDate(d){if(typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d))return false;const [y,m,a]=dateParts(d);return y>=1912&&y<=9999&&dateKey(y,m,a)===d}
+function roc(d){if(!validDate(d))return '未選日期';const [y,m,a]=dateParts(d);return (y-1911)+'.'+pad(m)+'.'+pad(a)}
+function weekday(d){return '日一二三四五六'[new Date(d+'T00:00:00Z').getUTCDay()]}
+function addDay(d,n=1){const [y,m,a]=dateParts(validDate(d)?d:today());return dateKey(y,m,a+n)}
+const money=(n,dec=2)=>'NT$ '+(Number.isFinite(n)?n:0).toLocaleString('zh-TW',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const cash=n=>money(Math.round(n),0);
+const fromCents=n=>n/100;
+const cents=n=>Math.round((n+Number.EPSILON)*100);
+function fmtMinutes(h){let m=Math.round(h*60),a=Math.floor(m/60),b=m%60;return a+' 小時'+(b?' '+b+' 分鐘':'')}
+function splitTime(t){return typeof t==='string'&&t.includes(':')?t.split(':').slice(0,2):['','']}
+function minutes(t){const [h,m]=splitTime(t);if(!/^\d{1,2}$/.test(h)||!/^\d{1,2}$/.test(m)||+h>23||+m>59)return null;return +h*60+ +m}
+function normalTime(t){const n=minutes(t);return n===null?t:pad(Math.floor(n/60))+':'+pad(n%60)}
+function nextTime(d){return minutes(d.end)!==null&&minutes(d.start)!==null&&minutes(d.end)<minutes(d.start)}
+function timeText(d){return normalTime(d.start)+'–'+(nextTime(d)?'次日 ':'')+normalTime(d.end)}
+function num(v){return typeof v==='string'&&v.trim()!==''&&Number.isFinite(+v)?+v:typeof v==='number'&&Number.isFinite(v)?v:NaN}
+function blank(date=today()){return {id:uid(),date,start:'',end:'',wage:'196',rest:'0.5',double:false,eventId:'',recordId:''}}
+const baseState=()=>({version:1,days:[blank()],rounding:'none',scope:'total',events:[],batches:[],lastColor:0});
+function cleanText(v,max=300){return typeof v==='string'?v.slice(0,max):''}
+function validId(s){return typeof s==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(s)}
+function restStr(s){return String(s??'0.5')}
+function normalizeRow(d){return {id:validId(d.id)?d.id:uid(),date:d.date===''?'':validDate(d.date)?d.date:today(),start:cleanText(d.start,5),end:cleanText(d.end,5),wage:String(d.wage??'196').slice(0,20),rest:restStr(d.rest??(d.break==='other'?d.customBreak:d.break)).slice(0,20),double:!!d.double,eventId:validId(d.eventId)?d.eventId:'',recordId:validId(d.recordId)?d.recordId:''}}
+function assert(ok,msg){if(!ok)throw new Error(msg)}
+function validateBackup(obj){
+ assert(obj&&typeof obj==='object'&&obj.version===1,'不支援的備份版本。');
+ assert(Array.isArray(obj.days)&&obj.days.length>0&&obj.days.length<=500&&Array.isArray(obj.events)&&obj.events.length<=50000&&Array.isArray(obj.batches)&&obj.batches.length<=50000,'備份資料格式錯誤或超過上限。');
+ assert(ROUND.includes(obj.rounding)&&['total','daily'].includes(obj.scope),'備份的進位設定不正確。');
+ const ids=new Set(),eventIds=new Set(),recordIds=new Set();
+ const timeOk=t=>typeof t==='string'&&(/^(?:\d{0,2}:\d{0,2}|)$/.test(t));
+ const fieldOk=(o,draft=false)=>o&&typeof o.date==='string'&&(validDate(o.date)||(draft&&o.date===''))&&timeOk(o.start)&&timeOk(o.end)&&typeof o.wage==='string'&&o.wage.length<=20&&typeof o.rest==='string'&&o.rest.length<=20&&typeof o.double==='boolean';
+ for(const d of obj.days){assert(fieldOk(d,true)&&validId(d.id)&&!ids.has(d.id)&&(!d.eventId||validId(d.eventId))&&(!d.recordId||validId(d.recordId)),'計薪草稿格式不正確。');ids.add(d.id)}
+ for(const e of obj.events){assert(fieldOk(e)&&validId(e.id)&&!eventIds.has(e.id)&&typeof e.place==='string'&&e.place.trim()!==''&&e.place.length<=150&&typeof e.channel==='string'&&e.channel.length<=150&&Number.isInteger(e.color)&&e.color>=0&&e.color<COLORS.length&&typeof e.estimate==='boolean'&&minutes(e.start)!==null&&minutes(e.end)!==null&&minutes(e.start)!==minutes(e.end),'活動格式不正確。');eventIds.add(e.id)}
+ const batchIds=new Set(),linked=new Set();
+ for(const b of obj.batches){assert(b&&validId(b.id)&&!batchIds.has(b.id)&&typeof b.transfer==='boolean'&&typeof b.received==='boolean'&&Array.isArray(b.rows)&&b.rows.length&&b.rows.length<=500&&typeof b.created==='string'&&b.created.length<=40,'收入紀錄格式不正確。');batchIds.add(b.id);
+  for(const r of b.rows){assert(fieldOk(r)&&validId(r.id)&&!recordIds.has(r.id)&&(!r.eventId||validId(r.eventId))&&typeof r.place==='string'&&r.place.length<=150&&Number.isSafeInteger(r.payCents)&&r.payCents>=0&&Number.isSafeInteger(r.rawCents)&&r.rawCents>=0&&Number.isFinite(r.hours)&&r.hours>0&&r.hours<=24,'收入明細格式不正確。');assert(!r.eventId||!linked.has(r.eventId),'同一活動不能重複記錄收入。');if(r.eventId)linked.add(r.eventId);recordIds.add(r.id)}
+ }
+ return {version:1,days:obj.days.map(normalizeRow),events:obj.events.map(e=>({...normalizeRow(e),place:e.place,channel:e.channel,color:e.color,estimate:e.estimate})),batches:obj.batches.map(b=>({id:b.id,created:b.created,transfer:b.transfer,received:b.received,rows:b.rows.map(r=>({...normalizeRow(r),place:r.place,payCents:r.payCents,rawCents:r.rawCents,hours:r.hours}))})),rounding:obj.rounding,scope:obj.scope,lastColor:Number.isInteger(obj.lastColor)&&obj.lastColor>=0&&obj.lastColor<COLORS.length?obj.lastColor:0};
 }
-function syncTime(el){const wrap=el.closest('[data-time]');if(!wrap)return false;const i=Number(wrap.dataset.i),field=wrap.dataset.time;const parts=Object.fromEntries([...wrap.querySelectorAll('select')].map(s=>[s.dataset.part,s.value]));state.days[i][field]=parts.hour!==''&&parts.minute!==''?parts.hour+':'+parts.minute:'';refresh();return true}
-function fmt(h){const m=Math.round(h*60);return `${Math.floor(m/60)} 小時 ${m%60} 分鐘`}
-function timeline(r,d){if(!r.valid)return '<p class="small">請選擇完整上下班時間（相同時間不計薪）。</p>';const colors=['#B4BFA6','#D9B477','#BA897D'],names=['正常工時','第一階段加班','第二階段加班'],rates=[d.double?2:1,1.34,1.67];return `${r.overnight?`<p class="overnight">跨日班次・次日 ${esc(d.end)} 下班</p>`:''}<div class="line"><strong>計薪工時時間軸</strong><span class="small">${fmt(r.hours)}</span></div><p class="small">出勤 ${fmt(r.span/60)}・扣除 ${fmt(r.rest)}</p><div class="track">${r.segments.map((h,j)=>h>0?`<div style="width:${h/r.hours*100}%;background:${colors[j]}">${h/r.hours>.16?rates[j]+' 倍':''}</div>`:'').join('')}</div><div class="line small"><span>計薪起點</span><span>${fmt(r.hours)}</span></div>${r.segments.map((h,j)=>`<div class="segment line"><span><i style="background:${colors[j]}"></i>${names[j]}<small>${fmt(h)} × ${rates[j]} 倍</small></span><strong>${money(h*r.base*rates[j])}</strong></div>`).join('')}<div class="line small"><span>總加班時數</span><strong>${fmt(Math.max(0,r.hours-8))}</strong></div>`}
-
-function draw(){const root=$('days');root.innerHTML=state.days.map((d,i)=>`<article class="card" data-index="${i}"><div class="line"><h2><span class="day-icon">✦</span> 第 ${i+1} 天</h2><button class="ghost" data-action="delete" data-i="${i}">刪除</button></div><div class="fields day-fields"><div class="time-row"><label>上班時間</label>${timePicker(d.start,"start",i)}</div><div class="time-row"><label>下班時間</label>${timePicker(d.end,"end",i)}</div><div><label>時薪（元）</label><input type="number" min="0" step="0.01" inputmode="decimal" data-field="wage" data-i="${i}" value="${esc(d.wage)}"></div><div><label>扣除時數（小時）</label><select data-field="break" data-i="${i}">${['0.5','1','1.5','2','other'].map(x=>`<option value="${x}" ${d.break===x?'selected':''}>${x==='other'?'其他':x}</option>`).join('')}</select></div><div class="${d.break==='other'?'':'hidden'}" id="custom-${i}"><label>其他扣除時數</label><input type="number" min="0" step="0.25" data-field="customBreak" data-i="${i}" value="${esc(d.customBreak)}"></div></div><label class="toggle"><input type="checkbox" data-field="double" data-i="${i}" ${d.double?'checked':''}> 本日為雙倍薪（國定假日）</label><div class="timeline" id="timeline-${i}"></div><div class="line daypay"><div><strong class="small">本日薪資（未進位）</strong><div class="small" id="dayhours-${i}"></div></div><strong id="daypay-${i}"></strong></div><div class="buttons" style="margin-top:14px"><button class="secondary" data-action="copy" data-i="${i}">複製這一天</button></div></article>`).join('');refresh()}
-function refresh(){for(let i=0;i<state.days.length;i++){const d=state.days[i],r=calcDay(d),count=Math.max(1,Math.floor(Number(d.count)||1));const p=$('daypay-'+i),h=$('dayhours-'+i);$('timeline-'+i).innerHTML=timeline(r,d);if(p)p.textContent=money(state.roundScope==='daily'?roundPay(r.pay):r.pay,state.roundScope==='daily'&&state.rounding!=='none'?0:2);if(h)h.textContent=`計薪 ${fmt(r.hours)}${r.hours>12?'・請留意超長工時':''}`;}const t=totals();$('total').textContent=money(t.pay,state.rounding==='none'?2:0);$('totalsub').textContent=`${t.days} 個工作日・${fmt(t.hours)}`; $('rounding').value=state.rounding; $('roundScope').value=state.roundScope; document.querySelectorAll('.daypay strong.small').forEach(el=>el.textContent=state.roundScope==='daily'&&state.rounding!=='none'?'本日薪資（已依設定進位）':'本日薪資（未進位）');persist()}
-$('days').addEventListener('input',e=>{const el=e.target;if(!el.dataset.field)return;const i=Number(el.dataset.i);state.days[i][el.dataset.field]=el.type==='checkbox'?el.checked:el.value;refresh()});
-$('days').addEventListener('change',e=>{const el=e.target;if(syncTime(el))return;if(!el.dataset.field)return;const i=Number(el.dataset.i);state.days[i][el.dataset.field]=el.type==='checkbox'?el.checked:el.value;if(el.dataset.field==='break')draw();else refresh()});
-$('days').addEventListener('click',e=>{const btn=e.target.closest('button[data-action]');if(!btn)return;const i=Number(btn.dataset.i);if(btn.dataset.action==='copy')state.days.splice(i+1,0,{...state.days[i]});else if(btn.dataset.action==='delete'){state.days.splice(i,1);if(!state.days.length)state.days=[blank()]}draw()});
-$('add').onclick=()=>{state.days.push(blank());draw();$('days').lastElementChild.scrollIntoView({behavior:'smooth',block:'start'})};
-$('addBottom').onclick=$('add').onclick;
-$('rounding').addEventListener('change',e=>{state.rounding=e.target.value;refresh()});$('roundScope').addEventListener('change',e=>{state.roundScope=e.target.value;refresh()});
-$('reset').onclick=()=>{if(!confirm('確定清除所有工作紀錄並恢復預設設定嗎？'))return;state={days:[blank()],normal:'8',rate1:'1.34',rate2:'1.67',rounding:'none',roundScope:'total'};draw();window.scrollTo({top:0,behavior:'smooth'})};
-$('showSummary').onclick=()=>{const t=totals();$('modalDays').innerHTML=state.days.map((d,i)=>{const r=calcDay(d);if(!r.valid)return '';const displayed=state.roundScope==='daily'?roundPay(r.pay):r.pay;return `<div class="line option"><div><strong>第 ${i+1} 天</strong><div class="small">${fmt(r.hours)}${d.double?'・雙倍薪':''}</div></div><strong>${money(displayed,state.roundScope==='daily'&&state.rounding!=='none'?0:2)}</strong></div>`}).join('')||'<p class="small">尚未填寫完整班次</p>'; $('modalTotal').textContent=money(t.pay,state.rounding==='none'?2:0);$('modalHours').textContent=`${t.days} 個工作日・總計薪 ${fmt(t.hours)}`;const whole=Math.round(t.pay);$('changeOptions').innerHTML=t.pay<=0?'<p class="small">尚無應領薪資。</p>':Math.abs(t.pay-whole)>1e-7?'<p class="small">薪資含小數，請先確認實際發放的整數金額，或調整進位設定。</p>':[100,500,1000].map(unit=>{const target=Math.ceil(whole/unit)*unit;const add=target-whole;return `<div class="option"><div class="small">${unit===100?'湊整百':unit===500?'湊五百':'湊整千'}</div><p>你先準備 <strong>${money(add,0)}</strong></p><p>直接領取 <strong>${money(target,0)}</strong></p></div>`}).join('');$('resultDialog').showModal()};
-$('closeDialog').onclick=()=>$('resultDialog').close();
-$('openFeedback').onclick=()=>$('feedbackDialog').showModal();
-$('closeFeedback').onclick=()=>$('feedbackDialog').close();
-$('feedbackForm').addEventListener('submit',async e=>{e.preventDefault();const status=$('feedbackStatus');if(!FEEDBACK_ENDPOINT){status.textContent='尚未設定回饋接收網址。請先設定 Formspree Endpoint。';status.className='notice error';return}const form=e.target;const btn=$('feedbackSend');btn.disabled=true;status.textContent='正在送出…';try{const response=await fetch(FEEDBACK_ENDPOINT,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);status.textContent='已成功送出，謝謝你的建議！';status.className='notice success';form.reset();setTimeout(()=>{if($('feedbackDialog').open)$('feedbackDialog').close()},1200)}catch(err){status.textContent='送出失敗，請稍後重試。';status.className='notice error'}finally{btn.disabled=false}});
-draw();
-</script></body></html>
+let state=baseState(),storageProblem=false;
+try{const old=localStorage.getItem(KEY);if(old){state=validateBackup(JSON.parse(old))}else{const legacy=JSON.parse(localStorage.getItem(OLD_KEY)||'null');if(legacy&&Array.isArray(legacy.days)&&legacy.days.length){state.days=legacy.days.slice(0,500).map(normalizeRow);state.rounding=ROUND.includes(legacy.rounding)?legacy.rounding:'none';state.scope=legacy.roundScope==='daily'?'daily':'total'}}}catch(e){storageProblem=true}
+function persist(){try{if(storageProblem){$('storageAlert').hidden=false;return}localStorage.setItem(KEY,JSON.stringify(state));$('storageAlert').hidden=true}catch(e){$('storageAlert').hidden=false}}
+let selectedDate=today(),viewMonth=selectedDate.slice(0,7),activeTab='calc',showIncome=false,multi=false,picked=new Set(),draftEvent=null,saveDraft=null,toastTimer;
+function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2800)}
+function openDialog(id){if(!$(id).open)$(id).showModal()}
+function closeDialog(id){if($(id).open)$(id).close()}
+function calcDay(d){
+ const a=minutes(d.start),b=minutes(d.end),w=num(d.wage),rest=num(d.rest);
+ if(a===null||b===null)return {valid:false,msg:'請輸入完整的上下班時間。'};
+ if(a===b)return {valid:false,msg:'上下班時間相同，請確認班次。'};
+ const span=((b-a+1440)%1440)/60;
+ if(!Number.isFinite(w)||w<=0||w>1000000)return {valid:false,msg:'請輸入有效時薪。'};
+ if(!Number.isFinite(rest)||rest<0||rest>=span)return {valid:false,msg:'扣除時數須小於出勤時間，且不可為負數。'};
+ const hours=span-rest,segments=[Math.min(8,hours),Math.min(2,Math.max(0,hours-8)),Math.max(0,hours-10)],rates=[d.double?2:1,1.34,1.67],partPay=segments.map((h,i)=>h*w*rates[i]),pay=partPay.reduce((s,n)=>s+n,0);
+ return {valid:true,span,rest,hours,segments,rates,partPay,pay,overnight:b<a};
+}
+function roundToCents(v,unit){if(unit==='none')return cents(v);return Math.ceil((v-1e-9)/+unit)*+unit*100}
+function result(){
+ let rows=state.days.map((d,i)=>({d,i,r:calcDay(d)})).filter(x=>x.r.valid);
+ const raw=rows.reduce((s,x)=>s+x.r.pay,0),rawTotal=cents(raw),hours=rows.reduce((s,x)=>s+x.r.hours,0);
+ for(const x of rows){x.rawCents=cents(x.r.pay);x.payCents=state.scope==='daily'?roundToCents(x.r.pay,state.rounding):x.rawCents}
+ let total=state.scope==='daily'?rows.reduce((s,x)=>s+x.payCents,0):roundToCents(raw,state.rounding);
+ if(state.scope==='total'&&rows.length){
+  let diff=total-rows.reduce((s,x)=>s+x.payCents,0);
+  // Keep every recorded line non-negative. Put the aggregate rounding adjustment on the last payable line(s).
+  if(diff>=0)rows[rows.length-1].payCents+=diff;
+  else for(let i=rows.length-1;i>=0&&diff<0;i--){const n=Math.min(rows[i].payCents,-diff);rows[i].payCents-=n;diff+=n}
+ }
+ return {rows,total,rawTotal,hours,invalid:state.days.length-rows.length};
+}
+function payText(n){return money(fromCents(n),state.rounding==='none'?2:0)}
+function numberName(n){const names=['零','一','二','三','四','五','六','七','八','九'];if(n<10)return names[n];if(n<100)return (n>=20?names[Math.floor(n/10)]:'')+'十'+(n%10?names[n%10]:'');return String(n)}
+function timePicker(v,owner,field){const [h,m]=splitTime(v);return '<div class="time-pick">'+['h','m'].map((p,i)=>{
+ const count=i?60:24,val=i?m:h;return (i?'<span class="colon">:</span>':'')+'<div class="time-col"><input aria-label="'+(field==='start'?'上班':'下班')+(i?'分鐘':'小時')+'" inputmode="numeric" autocomplete="off" type="text" maxlength="2" placeholder="--" data-time="'+field+'" data-owner="'+owner+'" data-part="'+p+'" value="'+esc(val)+'" class="'+(val!==''&&(!/^\d{1,2}$/.test(val)||+val>=count)?'invalid':'')+'"><select aria-label="選擇'+(field==='start'?'上班':'下班')+(i?'分鐘':'小時')+'" data-time="'+field+'" data-owner="'+owner+'" data-part="'+p+'"><option value="">'+(i?'分':'時')+'</option>'+Array.from({length:count},(_,n)=>'<option value="'+pad(n)+'"'+(val!==''&&+val===n?' selected':'')+'>'+pad(n)+'</option>').join('')+'</select><svg class="picker-icon icon" viewBox="0 0 24 24" aria-hidden="true">'+icons.down+'</svg></div>'
+ }).join('')+'</div>'}
+function dayTimeline(d,r){
+ if(!r.valid)return '<p class="notice'+((d.start&&d.end)?' error':'')+'">'+esc(r.msg)+'</p>';
+ return '<div class="row spread"><h3>工時時間軸</h3><span class="small">'+(r.overnight?'跨日・':'')+fmtMinutes(r.hours)+'</span></div><p class="small">出勤 '+fmtMinutes(r.span)+'・扣除 '+fmtMinutes(r.rest)+'</p><div class="track" aria-label="計薪工時分布">'+r.segments.map((h,i)=>h>0?'<div style="width:'+(h/r.hours*100)+'%;background:'+SEG_COLORS[i]+'"></div>':'').join('')+'</div><div class="row spread small"><span>計薪開始</span><span>'+fmtMinutes(r.hours)+'</span></div>'+r.segments.map((h,i)=>h>0?'<div class="segment"><div><div class="row" style="gap:6px"><i class="swatch" style="background:'+SEG_COLORS[i]+'"></i><span>'+SEGMENTS[i]+'</span></div><div class="detail">'+fmtMinutes(h)+' × '+r.rates[i]+' 倍</div></div><strong>'+money(r.partPay[i])+'</strong></div>':'').join('')+'<div class="row spread ot-note"><span>加班時數（不含休息）</span><strong>'+fmtMinutes(Math.max(0,r.hours-8))+'</strong></div>'+(r.hours>12?'<p class="notice error">請留意實際工時與適用的工時規定。</p>':'');
+}
+function restField(v,owner){
+ const opts=['0','0.5','1','1.5','2'];const custom=!opts.includes(v);
+ return '<div><label class="field-label">扣除時數（小時）</label><select data-rest-choice data-owner="'+owner+'">'+opts.map(x=>'<option value="'+x+'"'+(v===x?' selected':'')+'>'+x+'</option>').join('')+'<option value="other"'+(custom?' selected':'')+'>其他</option></select><input class="input" type="number" min="0" max="24" step="any" inputmode="decimal" placeholder="自行輸入小時" style="margin-top:6px" data-field="rest" data-owner="'+owner+'" value="'+(custom?esc(v):'')+'" '+(custom?'':'hidden')+'></div>'
+}
+function eventOf(id){return state.events.find(e=>e.id===id)}
+function renderDays(){
+ $('days').innerHTML=state.days.map((d,i)=>{
+ const event=eventOf(d.eventId);
+ return '<article class="card day" data-day="'+esc(d.id)+'"><div class="row spread day-top"><div class="day-label"><span class="day-circle">'+ic('clock')+'</span><h2>第'+numberName(i+1)+'天</h2></div><div class="day-tools"><button class="ghost small-btn" data-action="copy" data-id="'+d.id+'" aria-label="複製第'+numberName(i+1)+'天">'+ic('copy')+' 複製</button>'+(state.days.length>1?'<button class="ghost danger" data-action="delete-day" data-id="'+d.id+'" aria-label="刪除第'+numberName(i+1)+'天">'+ic('trash')+'</button>':'')+'</div></div><div class="fields"><div class="field wide"><label class="field-label" for="date-'+d.id+'">工作日期</label><input class="input" type="date" id="date-'+d.id+'" data-owner="'+d.id+'" data-field="date" value="'+esc(d.date)+'"></div>'+(event?'<div class="linked wide">'+ic('pin')+' 已連結 '+esc(event.place)+'</div>':'')+'<div class="time-row wide"><label class="field-label">上班時間</label>'+timePicker(d.start,d.id,'start')+'</div><div class="time-row wide"><label class="field-label">下班時間</label>'+timePicker(d.end,d.id,'end')+'</div><div class="time-help wide">可直接輸入數字，或點箭頭選擇</div><div class="field"><label class="field-label">時薪（元）</label><input class="input" type="number" data-owner="'+d.id+'" data-field="wage" inputmode="decimal" min="0" step="any" value="'+esc(d.wage)+'"></div>'+restField(d.rest,d.id)+'<label class="check wide"><input type="checkbox" data-owner="'+d.id+'" data-field="double" '+(d.double?'checked':'')+'>本日為雙倍薪</label></div><div class="timeline" id="timeline-'+d.id+'"></div><div class="row spread daypay"><div><h3 id="dayLabel-'+d.id+'">本日預估薪資</h3><div class="small" id="dayHours-'+d.id+'"></div></div><strong class="salary-current" id="dayPay-'+d.id+'">NT$ 0.00</strong></div></article>'
+ }).join('');
+ $('roundScope').value=state.scope;$('rounding').value=state.rounding;refreshCalc();
+}
+function refreshCalc(){
+ const t=result();
+ for(const d of state.days){
+  const r=calcDay(d),node=$('timeline-'+d.id);if(!node)continue;
+  node.innerHTML=dayTimeline(d,r);$('dayLabel-'+d.id).textContent=state.scope==='daily'&&state.rounding!=='none'?'本日薪資（已進位）':'本日薪資（未進位）';
+  $('dayHours-'+d.id).textContent=r.valid?fmtMinutes(r.hours):'尚未完成';$('dayPay-'+d.id).textContent=r.valid?money(fromCents(state.scope==='daily'?roundToCents(r.pay,state.rounding):cents(r.pay)),state.scope==='daily'&&state.rounding!=='none'?0:2):'—';
+ }
+ $('totalPay').textContent=payText(t.total);$('totalDays').textContent=t.rows.length+' 個工作日';$('totalHours').textContent='總工時 '+fmtMinutes(t.hours);$('saveIncome').disabled=!t.rows.length||!!t.invalid;persist();
+}
+function renderSummary(){
+ const t=result();$('summaryAmount').textContent=payText(t.total);$('summaryHours').textContent=t.rows.length+' 個工作日・總工時 '+fmtMinutes(t.hours);
+ $('summaryDetails').innerHTML='<div class="dialog-section"><h2>每日薪資明細</h2>'+ (t.rows.length?t.rows.map(x=>'<div class="detail-row"><div><strong>第'+numberName(x.i+1)+'天</strong><div class="small">'+roc(x.d.date)+'・'+fmtMinutes(x.r.hours)+(x.d.double?'・雙倍薪':'')+'</div>'+(x.payCents!==x.rawCents?'<div class="small">原額 '+money(fromCents(x.rawCents))+'・調整 '+money(fromCents(x.payCents-x.rawCents))+'</div>':'')+'</div><strong class="mononum">'+money(fromCents(x.payCents),state.rounding!=='none'&&x.payCents%100===0?0:2)+'</strong></div>').join(''):'<p class="notice">尚未填寫完整班次。</p>')+(t.total!==t.rawTotal?'<p class="notice" style="margin-top:8px">未進位合計 '+money(fromCents(t.rawTotal))+'；進位差額 '+money(fromCents(t.total-t.rawTotal))+'。'+(state.scope==='total'?'總額進位差額列入最後一日明細。':'')+'</p>':'')+(t.invalid?'<p class="notice error">另有 '+t.invalid+' 天尚未填寫完整，請先確認再記錄收入。</p>':'')+'</div>';
+ const whole=t.total/100;
+ $('cashOptions').innerHTML=whole<=0?'<p class="notice">尚無應領薪資。</p>':!Number.isInteger(whole)?'<p class="notice">目前應領金額含小數。請先確認實際現金發放金額，或選擇進位方式後再查看建議。</p>':(()=>{
+ const options=[100,500,1000].map(u=>({u,target:Math.ceil(whole/u)*u}));return options.filter((x,i)=>options.findIndex(y=>y.target===x.target)===i).map(x=>'<div class="cash-option"><div><div class="small">你先準備</div><strong>'+cash(x.target-whole)+'</strong></div><span class="muted">'+ic('chevron')+'</span><div style="text-align:right"><div class="small">直接領取</div><strong>'+cash(x.target)+'</strong></div></div>').join('');
+ })();
+ $('summarySave').disabled=!!t.invalid||!t.rows.length;openDialog('summaryDialog');
+}
+function findRecord(eventId,recordId=''){
+ for(const b of state.batches){const r=b.rows.find(x=>(recordId&&x.id===recordId)||(eventId&&x.eventId===eventId));if(r)return {b,r}}
+ return null
+}
+function bindEvent(d,e){return {...d,date:e.date,start:e.start,end:e.end,wage:e.wage,rest:e.rest,double:e.double,eventId:e.id,recordId:findRecord(e.id)?.r.id||''}}
+function switchTab(tab){
+ activeTab=tab;showIncome=false;$('calcView').hidden=tab!=='calc';$('calendarView').hidden=tab!=='calendar';$('tabCalc').classList.toggle('active',tab==='calc');$('tabCalendar').classList.toggle('active',tab==='calendar');$('tabCalc').setAttribute('aria-pressed',String(tab==='calc'));$('tabCalendar').setAttribute('aria-pressed',String(tab==='calendar'));
+ if(tab==='calendar')renderCalendar();else refreshCalc();
+}
+function moveMonth(n){const [y,m]=viewMonth.split('-').map(Number);const next=dateKey(y,m+n,1);viewMonth=next.slice(0,7);selectedDate=next;renderCalendar()}
+function selectDate(d){selectedDate=d;viewMonth=d.slice(0,7);renderCalendar()}
+function monthLabel(m=viewMonth){const [y,mo]=m.split('-').map(Number);return (y-1911)+' 年 '+mo+' 月'}
+function monthIncome(){
+ const actual=state.batches.flatMap(b=>b.rows.filter(r=>r.date.startsWith(viewMonth)).map(r=>({r,b})));
+ const recorded=actual.reduce((a,x)=>a+x.r.payCents,0);
+ const pending=actual.filter(x=>x.b.transfer&&!x.b.received).reduce((a,x)=>a+x.r.payCents,0);
+ const estimate=state.events.filter(e=>e.date.startsWith(viewMonth)&&e.estimate&&!findRecord(e.id)).reduce((sum,e)=>{const r=calcDay(e);return sum+(r.valid?cents(r.pay):0)},0);
+ return {recorded,pending,estimate,expected:recorded+estimate,actual};
+}
+function renderCalendar(){
+ $('monthTitle').textContent=monthLabel();
+ const [y,m]=viewMonth.split('-').map(Number),first=dateKey(y,m,1),offset=new Date(first+'T00:00:00Z').getUTCDay(),lastDay=new Date(Date.UTC(y,m,0)).getUTCDate(),count=Math.ceil((offset+lastDay)/7)*7;
+ const eventsByDate=new Map();for(const e of state.events){if(!eventsByDate.has(e.date))eventsByDate.set(e.date,[]);eventsByDate.get(e.date).push(e)}
+ const current=today();
+ $('calendarGrid').innerHTML=['日','一','二','三','四','五','六'].map((w,i)=>'<div class="weekday '+(i===0||i===6?'weekend':'')+'">'+w+'</div>').join('')+Array.from({length:count},(_,i)=>{
+ const d=dateKey(y,m,1-offset+i),items=(eventsByDate.get(d)||[]).sort((a,b)=>minutes(a.start)-minutes(b.start)),names=items.slice(0,2).map(e=>'<span class="event-tag" style="background:'+COLORS[e.color][1]+'" title="'+esc(e.place)+'">'+esc(e.place)+'</span>').join('');
+ return '<button class="date-cell'+(d.startsWith(viewMonth)?'':' off')+(d===selectedDate?' selected':'')+(d===current?' today':'')+'" data-action="date" data-date="'+d+'" aria-label="'+roc(d)+' '+items.length+' 項活動" aria-pressed="'+(d===selectedDate)+'"><span class="date-num">'+Number(d.slice(-2))+'</span>'+names+(items.length>2?'<span class="event-more">+'+(items.length-2)+'</span>':'')+'</button>'
+ }).join('');
+ $('selectedDateTitle').textContent=roc(selectedDate)+'（'+weekday(selectedDate)+'）';
+ const events=(eventsByDate.get(selectedDate)||[]).sort((a,b)=>minutes(a.start)-minutes(b.start));
+ $('eventCount').textContent=events.length+' 項活動';
+ $('multiMode').textContent=multi?'取消多選':'選取多筆計薪';
+ $('eventList').innerHTML=events.length?events.map(e=>{
+  const r=calcDay(e),existing=findRecord(e.id);
+  return '<article class="event-card">'+(multi?'<input class="event-select" type="checkbox" data-pick="'+e.id+'" aria-label="選取 '+esc(e.place)+'" '+(picked.has(e.id)?'checked':'')+'>':'')+'<span class="event-bar" style="background:'+COLORS[e.color][1]+'"></span><div class="event-main"><h3>'+esc(e.place)+'</h3><p class="event-time">'+esc(timeText(e))+'</p>'+(e.channel?'<p class="small">報名管道：'+esc(e.channel)+'</p>':'')+(showIncome?(existing?'<p class="small" style="margin-top:4px">已記錄 '+cash(fromCents(existing.r.payCents))+(existing.b.transfer&&!existing.b.received?'・待入帳':'')+'</p>':e.estimate&&r.valid?'<p class="small" style="margin-top:4px">預計收入 '+cash(r.pay)+'</p>':''):'')+'</div>'+(multi?'':'<div class="event-actions"><button class="soft" data-action="calc-event" data-id="'+e.id+'">'+ic('calculator')+' 計薪</button><button class="ghost" data-action="edit-event" data-id="'+e.id+'" aria-label="編輯 '+esc(e.place)+'">'+ic('edit')+'</button></div>')+'</article>'
+ }).join(''):'<div class="empty">這天還沒有活動。</div>';
+ $('pickbar').hidden=!multi;$('pickCount').textContent='已選 '+picked.size+' 筆活動';$('calcPicked').disabled=!picked.size;renderIncomeCard();
+}
+function renderIncomeCard(){
+ $('privacyToggle').innerHTML=ic(showIncome?'eye':'eyeoff');$('privacyToggle').setAttribute('aria-label',showIncome?'隱藏薪資':'顯示薪資');$('privacyToggle').title=showIncome?'隱藏薪資':'顯示薪資';
+ if(!showIncome){$('incomeContent').innerHTML='<div class="row spread" style="margin-top:10px"><p class="notice">薪資已隱藏，點眼睛即可查看。</p></div>';return}
+ const t=monthIncome();
+ $('incomeContent').innerHTML='<div class="income-totals"><div class="metric"><div class="small">當月預計總收入</div><strong>'+cash(fromCents(t.expected))+'</strong></div><div class="metric"><div class="small">當月已記錄收入</div><strong>'+cash(fromCents(t.recorded))+'</strong></div></div>'+(t.pending>0?'<p class="pending-pill" style="margin-top:10px">'+ic('clock')+' 待匯款入帳 '+cash(fromCents(t.pending))+'</p>':'')+'<p class="notice" style="margin-top:9px">預計總收入包含已記錄薪資及尚未結算的活動預估。收入按工作日期統計，待入帳款項已包含於已記錄收入。</p><button class="secondary full" data-action="income-details" style="margin-top:12px">'+ic('wallet')+' 查看收入明細</button>';
+}
+function openEvent(id=''){
+ const e=eventOf(id);
+ draftEvent=e?{...e}:{...blank(selectedDate),place:'',channel:'',color:state.lastColor,estimate:false};
+ $('eventTitle').textContent=e?'編輯活動':'新增活動';renderEventForm();openDialog('eventDialog');
+}
+function renderEventForm(){
+ const e=draftEvent;
+ $('eventForm').innerHTML='<div class="fields"><div class="wide"><label class="field-label">日期</label><input class="input" type="date" data-owner="event" data-field="date" value="'+esc(e.date)+'"></div><div class="time-row wide"><label class="field-label">開始時間</label>'+timePicker(e.start,'event','start')+'</div><div class="time-row wide"><label class="field-label">結束時間</label>'+timePicker(e.end,'event','end')+'</div><div class="time-help wide">可直接輸入數字，或使用下拉選單</div><div class="wide"><label class="field-label">地點</label><input class="input" data-owner="event" data-field="place" maxlength="150" placeholder="例：林口體育館" value="'+esc(e.place)+'"></div><div class="wide"><label class="field-label">報名管道</label><input class="input" data-owner="event" data-field="channel" maxlength="150" placeholder="例：楚寧" value="'+esc(e.channel)+'"></div><div class="wide"><label class="field-label">活動顏色</label><div class="choose-colors">'+COLORS.map((c,i)=>'<button class="color-button" style="background:'+c[1]+'" data-action="color" data-color="'+i+'" aria-label="'+c[0]+'" title="'+c[0]+'" aria-pressed="'+(i===e.color)+'"></button>').join('')+'</div><div class="small" id="colorName" style="margin-top:5px">'+COLORS[e.color][0]+'</div></div><div class="wide estimate-box"><label class="check"><input type="checkbox" data-owner="event" data-field="estimate" '+(e.estimate?'checked':'')+'>設定預計收入（選填）</label><div id="eventEstimateFields" class="fields" '+(e.estimate?'':'hidden')+'><div><label class="field-label">時薪（元）</label><input class="input" type="number" min="0" step="any" inputmode="decimal" data-owner="event" data-field="wage" value="'+esc(e.wage)+'"></div>'+restField(e.rest,'event')+'<label class="check wide"><input type="checkbox" data-owner="event" data-field="double" '+(e.double?'checked':'')+'>本日為雙倍薪</label><div class="row spread wide"><span class="small">預計收入</span><strong id="eventEstimate" class="mononum">—</strong></div><p class="notice wide">預估使用原始計薪公式，不套用計薪工具的進位設定。</p></div></div></div><p id="eventError" class="small error" role="alert" style="margin-top:8px"></p><div class="modal-actions">'+(eventOf(e.id)?'<button class="secondary danger" data-action="delete-event">'+ic('trash')+' 刪除活動</button>':'<button class="secondary" data-action="close" data-dialog="eventDialog">取消</button>')+'<button class="primary" data-action="save-event">儲存活動</button></div>';
+ refreshEvent();
+}
+function refreshEvent(){
+ if(!draftEvent||!$('eventEstimate'))return;
+ $('eventEstimateFields').hidden=!draftEvent.estimate;const r=calcDay(draftEvent);$('eventEstimate').textContent=r.valid?cash(r.pay):'—';
+}
+function saveEvent(){
+ const e=draftEvent;if(!e)return;
+ const err=m=>$('eventError').textContent=m;
+ if(!validDate(e.date))return err('請選擇有效日期。');
+ if(minutes(e.start)===null||minutes(e.end)===null||minutes(e.start)===minutes(e.end))return err('請填寫有效的開始與結束時間。');
+ if(!e.place.trim())return err('請填寫活動地點。');
+ if(e.estimate&&!calcDay(e).valid)return err(calcDay(e).msg);
+ const existing=eventOf(e.id);
+ // A saved income is a snapshot of completed work: changing an activity does not rewrite income automatically.
+ if(existing&&existing.date!==e.date&&findRecord(e.id)&&!confirm('此活動已有收入紀錄。修改日期只會修改活動，原收入會保留原工作日期，確定繼續嗎？'))return;
+ e.start=normalTime(e.start);e.end=normalTime(e.end);e.place=e.place.trim();e.channel=e.channel.trim();
+ if(existing)state.events=state.events.map(x=>x.id===e.id?{...e}:x);else state.events.push({...e});
+ state.lastColor=e.color;selectedDate=e.date;viewMonth=e.date.slice(0,7);persist();closeDialog('eventDialog');renderCalendar();toast(existing?'已更新活動':'已新增活動');
+}
+function deleteEvent(){
+ if(!draftEvent||!eventOf(draftEvent.id))return;
+ if(!confirm('確定刪除這項活動？已記錄的收入不會刪除。'))return;
+ const id=draftEvent.id;
+ state.events=state.events.filter(e=>e.id!==id);
+ for(const d of state.days)if(d.eventId===id)d.eventId='';
+ // Retain the income snapshot, including place; unlink only the removed activity.
+ for(const b of state.batches)for(const r of b.rows)if(r.eventId===id)r.eventId='';
+ picked.delete(id);persist();closeDialog('eventDialog');renderDays();renderCalendar();toast('已刪除活動');
+}
+let bringDraft=[];
+function bringEvents(ids){
+ const events=ids.map(eventOf).filter(Boolean).sort((a,b)=>a.date.localeCompare(b.date)||minutes(a.start)-minutes(b.start));if(!events.length)return;
+ bringDraft=events.map(e=>bindEvent(blank(e.date),e));
+ const existing=state.days.some(d=>minutes(d.start)!==null||minutes(d.end)!==null||d.start.replace(':','')||d.end.replace(':','')||d.eventId);
+ if(existing)openDialog('bringDialog');else commitBring(false);
+}
+function commitBring(append){
+ if(!bringDraft.length)return;
+ if(append){const have=new Set(state.days.map(d=>d.eventId).filter(Boolean));state.days.push(...bringDraft.filter(d=>!have.has(d.eventId)))}else state.days=bringDraft;
+ if(state.days.length>500){state.days=state.days.slice(0,500);toast('計薪草稿最多 500 天。')}
+ bringDraft=[];closeDialog('bringDialog');multi=false;picked.clear();persist();renderDays();switchTab('calc');window.scrollTo({top:0,behavior:'smooth'});
+}
+function eventOptions(date,current){
+ const candidates=state.events.filter(e=>e.date===date),selected=candidates.some(e=>e.id===current)?current:'';
+ return '<option value="">不連結活動</option>'+candidates.map(e=>'<option value="'+e.id+'"'+(selected===e.id?' selected':'')+'>'+esc(timeText(e)+' '+e.place)+(findRecord(e.id)?'（已有收入）':'')+'</option>').join('')
+}
+function renderSaveRows(){
+ $('saveRows').innerHTML=saveDraft.rows.map((x,i)=>'<div class="record"><div class="row spread"><strong>第'+numberName(x.i+1)+'天</strong><strong class="mononum">'+money(fromCents(x.payCents),state.rounding!=='none'&&x.payCents%100===0?0:2)+'</strong></div><div class="small">'+esc(timeText(x.d))+'・'+fmtMinutes(x.r.hours)+'</div><div class="fields" style="margin-top:9px"><div class="wide"><label class="field-label">工作日期</label><input class="input" type="date" data-save-date="'+i+'" value="'+esc(x.date)+'"></div><div class="wide"><label class="field-label">連結活動（選填）</label><select data-save-event="'+i+'">'+eventOptions(x.date,x.eventId)+'</select></div></div></div>').join('');
+ $('saveTotal').textContent='本筆合計 '+payText(saveDraft.total);
+ $('saveError').textContent='';
+}
+function openSave(){
+ const t=result();if(!t.rows.length||t.invalid){toast('請先完成全部班次，或移除未填寫的天數。');return}
+ saveDraft={...t,rows:t.rows.map(x=>({...x,date:x.d.date,eventId:eventOf(x.d.eventId)?.date===x.d.date?x.d.eventId:'',recordId:x.d.recordId}))};
+ // Default link only when precisely one event on the same date has identical times.
+ for(const x of saveDraft.rows)if(!x.eventId){const match=state.events.filter(e=>e.date===x.date&&minutes(e.start)===minutes(x.d.start)&&minutes(e.end)===minutes(x.d.end));if(match.length===1)x.eventId=match[0].id}
+ const existing=saveDraft.rows.map(x=>findRecord(x.eventId,x.recordId)).filter(Boolean);
+ $('saveTransfer').checked=existing.length>0&&existing.every(x=>x.b.transfer);
+ renderSaveRows();openDialog('saveDialog');
+}
+function confirmSave(){
+ if(!saveDraft)return;
+ const err=m=>$('saveError').textContent=m;
+ const seenEvents=new Set(),seenRecords=new Set(),matches=[];
+ for(const x of saveDraft.rows){
+  if(!validDate(x.date))return err('請確認每一天的工作日期。');
+  if(x.eventId){const e=eventOf(x.eventId);if(!e||e.date!==x.date)return err('活動日期與工作日期不一致。');if(seenEvents.has(x.eventId))return err('同一活動無法連結至兩天收入，請調整。');seenEvents.add(x.eventId)}
+  const byRecord=findRecord('',x.recordId),byEvent=findRecord(x.eventId);
+  if(byRecord&&byEvent&&byRecord.r.id!==byEvent.r.id)return err('這一天原有收入，且所選活動已連結另一筆收入。請先調整活動或刪除舊收入。');
+  const found=byRecord||byEvent;
+  if(found){if(seenRecords.has(found.r.id))return err('同一筆收入無法重複記錄。');seenRecords.add(found.r.id)}
+  matches.push(found);
+ }
+ const hasOld=matches.some(Boolean);
+ if(hasOld&&!confirm('其中包含已記錄收入，將更新對應紀錄而不重複新增。確定儲存？'))return;
+ const transfer=$('saveTransfer').checked;
+ const existingBatch=hasOld&&matches.every(x=>x&&x.b.id===matches[0].b.id)&&matches[0].b.rows.length===matches.length?matches[0].b:null;
+ const rows=saveDraft.rows.map((x,i)=>({
+  id:matches[i]?.r.id||uid(),date:x.date,start:normalTime(x.d.start),end:normalTime(x.d.end),wage:x.d.wage,rest:x.d.rest,double:x.d.double,eventId:x.eventId,place:eventOf(x.eventId)?.place||matches[i]?.r.place||'',payCents:x.payCents,rawCents:x.rawCents,hours:x.r.hours
+ }));
+ const unchanged=existingBatch&&existingBatch.transfer===transfer&&existingBatch.rows.every(r=>rows.some(x=>x.id===r.id&&x.payCents===r.payCents));
+ const batch={id:existingBatch?.id||uid(),created:existingBatch?.created||new Date().toISOString(),transfer,received:!transfer||(!!unchanged&&existingBatch.received),rows};
+ for(const b of state.batches)b.rows=b.rows.filter(r=>!seenRecords.has(r.id));
+ state.batches=state.batches.filter(b=>b.rows.length);state.batches.unshift(batch);
+ saveDraft.rows.forEach((x,i)=>{const d=state.days.find(y=>y.id===x.d.id);if(d){d.date=x.date;d.eventId=x.eventId;d.recordId=rows[i].id}});
+ persist();closeDialog('saveDialog');closeDialog('summaryDialog');renderDays();toast(transfer?'收入已記錄・匯款待入帳':'收入已記錄');saveDraft=null;
+}
+function renderIncomeDetails(){
+ if(!showIncome){closeDialog('incomeDialog');return}
+ const t=monthIncome();$('incomeTitle').textContent=monthLabel()+'收入明細';
+ const batches=state.batches.filter(b=>b.rows.some(r=>r.date.startsWith(viewMonth))).sort((a,b)=>b.rows.map(r=>r.date).sort().at(-1).localeCompare(a.rows.map(r=>r.date).sort().at(-1)));
+ $('incomeRecords').innerHTML='<div class="summary-top"><h3>當月已記錄收入</h3><div class="big-amount">'+cash(fromCents(t.recorded))+'</div><p class="small">金額以整數元顯示；保留原始計算精度。</p>'+(t.pending?'<p class="pending-pill" style="margin-top:7px">待入帳 '+cash(fromCents(t.pending))+'</p>':'')+'</div>'+(batches.length?batches.map(b=>{
+  const monthRows=b.rows.filter(r=>r.date.startsWith(viewMonth)),all=b.rows.reduce((n,r)=>n+r.payCents,0),monthSum=monthRows.reduce((n,r)=>n+r.payCents,0);
+  return '<div class="record"><div class="row spread"><div><strong>'+b.rows.length+' 日薪資</strong><div class="small">'+(b.transfer?(b.received?'匯款・已入帳':'匯款・待入帳'):'現金')+'</div></div><strong>'+cash(fromCents(monthSum))+'</strong></div>'+(monthRows.length!==b.rows.length?'<p class="notice">整筆（含跨月） '+cash(fromCents(all))+'</p>':'')+'<div style="margin-top:7px">'+monthRows.map(r=>'<div class="line-item"><span>'+roc(r.date)+(r.place?'・'+esc(r.place):'')+'<span class="small" style="display:block">'+esc(timeText(r))+'・'+fmtMinutes(r.hours)+'</span></span><strong class="nowrap">'+cash(fromCents(r.payCents))+'</strong></div>').join('')+'</div><div class="row spread" style="margin-top:8px">'+(b.transfer?'<button class="soft small-btn" data-action="toggle-paid" data-id="'+b.id+'">'+ic(b.received?'reset':'check')+' '+(b.received?'改為待入帳':'確認已入帳')+'</button>':'<span></span>')+'<button class="ghost danger small-btn" data-action="delete-income" data-id="'+b.id+'">'+ic('trash')+' 刪除整筆</button></div></div>'
+ }).join(''):'<div class="empty" style="margin-top:12px">本月尚無收入紀錄。</div>');
+}
+function updatePaid(id){const b=state.batches.find(x=>x.id===id);if(!b||!b.transfer)return;b.received=!b.received;persist();renderCalendar();renderIncomeDetails();toast(b.received?'已標記入帳':'已改為待入帳')}
+function deleteIncome(id){const b=state.batches.find(x=>x.id===id);if(!b)return;if(!confirm('確定刪除此筆 '+b.rows.length+' 日的收入紀錄？原活動將保留。'))return;const rids=new Set(b.rows.map(r=>r.id));for(const d of state.days)if(rids.has(d.recordId))d.recordId='';state.batches=state.batches.filter(x=>x.id!==id);persist();renderCalendar();renderIncomeDetails();toast('已刪除收入紀錄')}
+function downloadBackup(){
+ const payload=JSON.stringify({app:'計薪小工具',exportedAt:new Date().toISOString(),...state},null,2);
+ const blob=new Blob([payload],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='計薪小工具備份_'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('備份檔已準備下載');
+}
+$('importFile').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];e.target.value='';if(!file)return;
+ try{assert(file.size<=25*1024*1024,'備份檔案過大。');const data=validateBackup(JSON.parse(await file.text()));
+  if(!confirm('匯入備份將覆蓋目前的草稿、活動與收入紀錄。\n\n備份包含 '+data.days.length+' 天計薪草稿、'+data.events.length+' 項活動、'+data.batches.length+' 筆收入。\n\n確定還原嗎？'))return;
+  state=data;storageProblem=false;picked.clear();multi=false;showIncome=false;persist();renderDays();renderCalendar();toast('已還原備份');
+ }catch(err){alert('無法還原：'+(err.message||'備份格式不正確'))}
+});
+function targetFor(owner){return owner==='event'?draftEvent:state.days.find(d=>d.id===owner)}
+function fieldRefresh(owner){if(owner==='event')refreshEvent();else refreshCalc()}
+function handleTime(el){
+ const {owner,time,part}=el.dataset,d=targetFor(owner);if(!d)return;
+ const wrap=el.closest('.time-col'),input=wrap.querySelector('input'),select=wrap.querySelector('select'),i=part==='h'?0:1,limit=i?60:24;
+ let val=el.value.replace(/[^0-9]/g,'').slice(0,2);input.value=val;
+ const parts=splitTime(d[time]);parts[i]=val;d[time]=parts[0]||parts[1]?parts[0]+':'+parts[1]:'';
+ input.classList.toggle('invalid',val!==''&&+val>=limit);
+ select.value=val!==''&&+val<limit?pad(+val):'';
+ fieldRefresh(owner)
+}
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.matches('input[data-time]')){handleTime(el);return}
+ if(el.matches('input[data-owner][data-field]:not([type=checkbox])')){
+  const d=targetFor(el.dataset.owner);if(!d)return;const field=el.dataset.field;
+  d[field]=el.value;
+  if(el.dataset.owner!=='event'&&field==='date'&&d.eventId&&eventOf(d.eventId)?.date!==d.date){d.eventId='';el.closest('[data-day]')?.querySelector('.linked')?.remove()}
+  fieldRefresh(el.dataset.owner);
+ }
+});
+document.addEventListener('focusout',e=>{
+ const el=e.target;if(!el.matches('input[data-time]'))return;
+ let v=el.value,limit=el.dataset.part==='h'?24:60;
+ if(v!==''&&+v<limit){el.value=pad(+v);handleTime(el)}
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.matches('select[data-time]')){handleTime(el);return}
+ if(el.matches('[data-rest-choice]')){
+  const owner=el.dataset.owner,d=targetFor(owner),inp=el.parentElement.querySelector('[data-field=rest]');if(!d)return;
+  if(el.value==='other'){d.rest='';inp.value='';inp.hidden=false;inp.focus()}else{d.rest=el.value;inp.hidden=true;inp.value=''}
+  fieldRefresh(owner);return
+ }
+ if(el.matches('input[type=checkbox][data-owner][data-field]')){const d=targetFor(el.dataset.owner);if(d){d[el.dataset.field]=el.checked;fieldRefresh(el.dataset.owner)}return}
+ if(el.matches('[data-save-date]')&&saveDraft){const x=saveDraft.rows[+el.dataset.saveDate];x.date=el.value;if(eventOf(x.eventId)?.date!==x.date)x.eventId='';const sel=el.closest('.record').querySelector('[data-save-event]');sel.innerHTML=eventOptions(x.date,x.eventId);return}
+ if(el.matches('[data-save-event]')&&saveDraft){saveDraft.rows[+el.dataset.saveEvent].eventId=el.value;return}
+ if(el.matches('[data-pick]')){if(el.checked)picked.add(el.dataset.pick);else picked.delete(el.dataset.pick);$('pickCount').textContent='已選 '+picked.size+' 筆活動';$('calcPicked').disabled=!picked.size;return}
+});
+$('rounding').addEventListener('change',e=>{state.rounding=e.target.value;refreshCalc()});
+$('roundScope').addEventListener('change',e=>{state.scope=e.target.value;refreshCalc()});
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-action]');if(!btn||btn.disabled)return;
+ const {action,id}=btn.dataset;
+ switch(action){
+ case 'tab':switchTab(btn.dataset.tab);break;
+ case 'add':if(state.days.length>=500){toast('計薪草稿最多 500 天。');break}state.days.push(blank(addDay(state.days.at(-1).date)));renderDays();requestAnimationFrame(()=>document.querySelector('[data-day="'+state.days.at(-1).id+'"]')?.scrollIntoView({behavior:'smooth',block:'start'}));break;
+ case 'copy':{if(state.days.length>=500){toast('計薪草稿最多 500 天。');break}const i=state.days.findIndex(d=>d.id===id);if(i>=0){const d=state.days[i],clone={...d,id:uid(),date:addDay(d.date),eventId:'',recordId:''};state.days.splice(i+1,0,clone);renderDays();toast('已複製班次');}break}
+ case 'delete-day':state.days=state.days.filter(d=>d.id!==id);if(!state.days.length)state.days=[blank()];renderDays();break;
+ case 'reset':if(confirm('確定重置計薪草稿與進位設定？已儲存的活動及收入不受影響。')){state.days=[blank()];state.scope='total';state.rounding='none';renderDays();window.scrollTo({top:0,behavior:'smooth'});toast('已重置計薪工具')}break;
+ case 'summary':renderSummary();break;
+ case 'save':openSave();break;
+ case 'save-from-summary':closeDialog('summaryDialog');openSave();break;
+ case 'confirm-save':confirmSave();break;
+ case 'feedback':openDialog('feedbackDialog');break;
+ case 'close':closeDialog(btn.dataset.dialog);break;
+ case 'month':moveMonth(+btn.dataset.step);break;
+ case 'today':selectDate(today());break;
+ case 'date':selectDate(btn.dataset.date);break;
+ case 'new-event':openEvent();break;
+ case 'edit-event':openEvent(id);break;
+ case 'color':draftEvent.color=+btn.dataset.color;document.querySelectorAll('.color-button').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.color===draftEvent.color)));$('colorName').textContent=COLORS[draftEvent.color][0];break;
+ case 'save-event':saveEvent();break;
+ case 'delete-event':deleteEvent();break;
+ case 'calc-event':bringEvents([id]);break;
+ case 'multi':multi=!multi;if(!multi)picked.clear();renderCalendar();break;
+ case 'calc-picked':bringEvents([...picked]);break;
+ case 'bring-replace':commitBring(false);break;
+ case 'bring-append':commitBring(true);break;
+ case 'privacy':showIncome=!showIncome;renderCalendar();break;
+ case 'income-details':if(showIncome){renderIncomeDetails();openDialog('incomeDialog')}break;
+ case 'toggle-paid':updatePaid(id);break;
+ case 'delete-income':deleteIncome(id);break;
+ case 'export':downloadBackup();break;
+ case 'import':$('importFile').click();break;
+ }
+});
+$('feedbackForm').addEventListener('submit',async e=>{
+ e.preventDefault();const form=e.target,btn=$('feedbackSend'),status=$('feedbackStatus');btn.disabled=true;status.className='notice';status.textContent='正在送出…';
+ try{const response=await fetch(FEEDBACK_ENDPOINT,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);status.className='notice success';status.textContent='已成功送出，謝謝你的建議！';form.reset()}catch(err){status.className='notice error';status.textContent='送出失敗，請確認網路後重試。你的回饋內容尚未清除。'}finally{btn.disabled=false}
+});
+initIcon('brandIcon','calculator');initIcon('feedbackIcon','message');initIcon('tabCalc','calculator','計薪工具');initIcon('tabCalendar','calendar','活動行事曆');initIcon('workHead','clock','工作紀錄');initIcon('addTop','plus','新增一天');initIcon('addBottom','plus','新增一天');$('summaryLink').innerHTML='查看明細 '+ic('chevron');initIcon('saveIncome','wallet','記錄至收入統計');initIcon('resetCalc','reset','重置計薪工具');initIcon('prevMonth','left');initIcon('nextMonth','chevron');initIcon('newEvent','plus','新增活動');initIcon('incomeHead','wallet','當月收入統計');$('dataSummary').innerHTML=ic('database')+' 備份與還原 <span class="chevron" style="margin-left:auto">'+ic('down')+'</span>';initIcon('exportBtn','download','匯出備份');initIcon('importBtn','upload','還原備份');
+$('privacyFooter').innerHTML=ic('lock')+' 活動與薪資資料僅儲存在目前瀏覽器，不會主動上傳。<br>換裝置、清除瀏覽器資料可能遺失紀錄，請定期備份。';
+document.querySelectorAll('button[data-action=close].icon-btn').forEach(el=>el.innerHTML=ic('x'));
+renderDays();renderCalendar();switchTab('calc');
+// Close via Escape is provided by the native dialog element; closing a draft never commits it.
+</script>
+</body>
+</html>
